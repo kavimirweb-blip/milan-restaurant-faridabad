@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Milan · Table ordering app design</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.intro{padding:36px 0 10px}
+.intro h1{font-size:clamp(32px,4vw,48px);color:var(--maroon)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,300px);justify-content:center;gap:38px 30px;padding:24px 20px 70px}
+figure figcaption{margin-bottom:12px;font-weight:800;font-size:14px}
+figure figcaption span{display:block;font-weight:400;color:var(--mute);font-size:12.5px;min-height:38px}
+.phone{width:300px;height:620px;border:9px solid #17100d;border-radius:42px;overflow:hidden;background:var(--cream);display:flex;flex-direction:column;box-shadow:var(--shadow);font-size:12.5px}
+.top{background:var(--maroon);color:var(--cream);padding:14px 16px 12px;flex:none}
+.top b{font:400 19px 'Rozha One';display:block}
+.tag{display:inline-block;background:var(--gold);color:var(--ink);font-weight:800;font-size:10.5px;border-radius:99px;padding:2px 9px;margin-top:4px}
+.body{flex:1;overflow:hidden;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.foot{flex:none;padding:10px 14px 16px;background:var(--white);border-top:1px solid var(--line)}
+.foot .btn{width:100%;padding:11px}
+.foot .btn+.btn{margin-top:6px}
+.centre{align-items:center;justify-content:center;text-align:center}
+.table{width:150px;height:150px;border-radius:50%;background:var(--white);border:3px dashed var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.table b{font:400 68px 'Rozha One';color:var(--maroon);line-height:1}
+.chips{display:flex;gap:6px;white-space:nowrap;overflow:hidden;flex:none}
+.chips span{border:1px solid var(--line);background:var(--white);border-radius:99px;padding:4px 11px;font-weight:700}
+.chips span.on{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.item{display:flex;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:8px;align-items:center;flex:none}
+.item .shot{width:58px;height:58px;border-radius:9px;flex:none}
+.item .shot::after{content:none}
+.item div:nth-child(2){flex:1;min-width:0}
+.item b{display:flex;gap:6px;align-items:center}
+.add{border:1.5px solid var(--maroon);color:var(--maroon);border-radius:8px;padding:3px 11px;font-weight:800;white-space:nowrap}
+.opt{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--white)}
+.opt.on{border-color:var(--maroon);box-shadow:inset 0 0 0 1px var(--maroon)}
+.bill{border-top:1px dashed var(--mute);padding-top:8px}
+.bill div{display:flex;justify-content:space-between;padding:2px 0}
+.tick{width:74px;height:74px;border-radius:50%;background:var(--leaf);color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center}
+.token{font:400 54px 'Rozha One';color:var(--maroon)}
+.track{list-style:none;width:100%}
+.track li{display:flex;gap:12px;padding:0 0 22px;position:relative;text-align:left}
+.track li::before{content:'';width:18px;height:18px;border-radius:50%;border:3px solid var(--line);background:#fff;flex:none}
+.track li:not(:last-child)::after{content:'';position:absolute;left:8px;top:19px;bottom:1px;width:2px;background:var(--line)}
+.track li.done::before,.track li.done::after{background:var(--leaf);border-color:var(--leaf)}
+.track li.now::before{border-color:var(--gold);background:var(--gold)}
+.mini{background:var(--cream-2);border-radius:10px;padding:9px 11px;width:100%;text-align:left}
+</style>
+</head>
+<body>
+<div class="note">Design mockup, nothing is ordered or charged. <span class="ph">Dashed lines</span> are placeholders. <a href="app.html">Try the clickable app</a><a href="index.html">All designs</a></div>
+<div class="wrap intro"><h1>Ordering from the table</h1><p>Opens in the phone's browser from the table code, so the guest installs nothing. Screens in order, left to right.</p></div>
+<div class="board">
+
+<figure><figcaption>1 · After the scan<span>The guest sees which outlet and table the code belongs to.</span></figcaption>
+<div class="phone"><div class="top"><b>Milan</b>Sector 10, Faridabad</div>
+<div class="body centre"><p>You're seated at</p><div class="table"><small>Table</small><b>7</b></div><p>123, Sant Surdas Marg</p><p style="color:var(--mute)">No login needed to browse.</p></div>
+<div class="foot"><span class="btn">Yes, show the menu</span><span class="btn line">This is not my table</span></div></div></figure>
+
+<figure><figcaption>2 · Menu<span>Only this outlet's dishes. Sold-out ones are greyed.</span></figcaption>
+<div class="phone"><div class="top"><b>Menu</b><span class="tag">Sector 10 · Table 7</span></div>
+<div class="body" id="menu"></div>
+<div class="foot"><span class="btn">2 items · ₹270 · View order</span></div></div></figure>
+
+<figure><figcaption>3 · Make it yours<span>Size, extras and a note for the kitchen.</span></figcaption>
+<div class="phone"><div class="shot" style="height:180px;flex:none"><img data-p="chole" alt=""></div>
+<div class="body"><b class="disp" style="font-size:22px">Chole Bhature</b><div class="opt on">Two bhature <b class="ph">₹140</b></div><div class="opt">One bhatura <b class="ph">₹95</b></div><div class="opt">Extra chole <b class="ph">+₹40</b></div><div class="opt" style="color:var(--mute)">Note: less spicy…</div></div>
+<div class="foot"><span class="btn">Add · ₹140</span></div></div></figure>
+
+<figure><figcaption>4 · Your order<span>Full bill before paying. Name and mobile for the receipt.</span></figcaption>
+<div class="phone"><div class="top"><b>Your order</b><span class="tag">Sector 10 · Table 7</span></div>
+<div class="body"><div class="opt"><span>1 × Chole Bhature</span><b>₹140</b></div><div class="opt"><span>1 × Masala Dosa</span><b>₹130</b></div><div class="opt" style="color:var(--mute)">Name</div><div class="opt" style="color:var(--mute)">Mobile number</div>
+<div class="bill"><div><span>Items</span><span>₹270.00</span></div><div><span class="ph">GST 5%</span><span>₹13.50</span></div><div><b>To pay</b><b>₹283.50</b></div></div></div>
+<div class="foot"><span class="btn">Pay ₹283.50</span></div></div></figure>
+
+<figure><figcaption>5 · Pay online<span>Handled by a payment company; Milan never sees card details.</span></figcaption>
+<div class="phone"><div class="top"><b>Pay ₹283.50</b><span class="tag">Sector 10 · Table 7</span></div>
+<div class="body"><div class="opt on">UPI app <b>GPay · PhonePe · Paytm</b></div><div class="opt">UPI ID <b>›</b></div><div class="opt">Debit or credit card <b>›</b></div><p style="color:var(--mute)">The kitchen receives the order only after the payment is confirmed.</p></div>
+<div class="foot"><span class="btn">Continue to payment</span></div></div></figure>
+
+<figure><figcaption>6 · Sent to the kitchen<span>A token number, unique to this outlet for the day.</span></figcaption>
+<div class="phone"><div class="top"><b>Milan</b>Sector 10</div>
+<div class="body centre"><div class="tick">✓</div><b class="disp" style="font-size:22px">Payment received</b><div>Your token<div class="token">S10-042</div></div><div class="mini">Table 7 · 2 items · ₹283.50<br>Your food will come to the table.</div></div>
+<div class="foot"><span class="btn">Track my order</span></div></div></figure>
+
+<figure><figcaption>7 · Live status<span>Changes when staff tap the order on their screen.</span></figcaption>
+<div class="phone"><div class="top"><b>Order S10-042</b><span class="tag">Sector 10 · Table 7</span></div>
+<div class="body" style="padding-top:24px"><ul class="track"><li class="done"><span><b>Paid</b><br>1:12 PM</span></li><li class="done"><span><b>Accepted by kitchen</b><br>1:13 PM</span></li><li class="now"><span><b>Being cooked</b><br>About <span class="ph">12 minutes</span></span></li><li><span><b>Served</b></span></li></ul></div>
+<div class="foot"><span class="btn">Order more</span><span class="btn line">Call a waiter</span></div></div></figure>
+
+<figure><figcaption>8 · When ordering is off<span>Closed hours, or the code was opened away from the outlet.</span></figcaption>
+<div class="phone"><div class="top"><b>Milan</b>Sector 10</div>
+<div class="body centre"><div class="table"><small>Table</small><b>7</b></div><b class="disp" style="font-size:22px">The Sector 10 kitchen is closed</b><p>Opens again at <span class="ph">8:00 AM</span>.<br>You can still look through the menu.</p></div>
+<div class="foot"><span class="btn line">View menu only</span></div></div></figure>
+
+</div>
+<script src="data.js"></script>
+<script>
+document.getElementById('menu').innerHTML='<div class="chips"><span class="on">Popular</span><span>North Indian</span><span>South Indian</span><span>Chinese</span></div>'+[0,1,2,3,4].map((i,n)=>{const [k,name,,p]=DISH[i];return `<div class="item" style="${n==3?'opacity:.45':''}"><div class="shot"><img src="${U(PHOTO[k],120)}" alt=""></div><div><b><i class="veg"></i>${name}</b><span class="ph">₹${p}</span></div><span class="add">${n==3?'Sold out':n<2?'1 ✓':'Add'}</span></div>`}).join('');
+document.querySelectorAll('.phone').forEach(p=>p.insertAdjacentHTML('afterbegin','<div class="brandbar"><span class="m" aria-hidden="true">M</span><b>Milan</b><small>Restaurant</small></div>'));
+document.querySelectorAll('img[data-p]').forEach(i=>i.src=U(PHOTO[i.dataset.p],500));
+</script>
+</body>
+</html>

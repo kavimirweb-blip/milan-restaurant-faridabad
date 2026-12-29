@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Milan Restaurant · Design proposal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.top{background:var(--maroon-d);color:var(--cream);padding:56px 0 48px}
+.top .logo{color:var(--cream)}
+.top h1{font-size:clamp(34px,5vw,58px);margin:26px 0 10px;max-width:17ch}
+.top p{color:#f3d9c8;max-width:60ch}
+.designs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:36px 0}
+.designs a{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:8px}
+.designs a:hover,.designs a:focus-visible{border-color:var(--maroon);box-shadow:var(--shadow)}
+.designs h2{color:var(--maroon);font-size:28px}
+.designs b{color:var(--maroon);margin-top:auto}
+h2.s{font-size:clamp(28px,3.4vw,40px);color:var(--maroon);margin:34px 0 8px}
+.flow{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1.25fr;align-items:stretch;margin-top:22px}
+.node{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px;font-size:13.5px}
+.node h3{font-size:19px;margin-bottom:6px}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--maroon);font-weight:800}
+.stamp{font:700 12.5px ui-monospace,monospace;background:var(--cream-2);border-radius:8px;padding:8px;margin-top:10px}
+.lane{border:1px dashed var(--line);border-radius:8px;padding:7px 10px;margin-top:6px;color:var(--mute)}
+.lane.on{border:2px solid var(--leaf);color:var(--ink);font-weight:800}
+.rule{background:var(--maroon);color:var(--cream);border-radius:var(--r);padding:20px 24px;margin-top:18px;font:400 22px/1.35 'Rozha One'}
+table{width:100%;border-collapse:collapse;background:var(--white);border-radius:var(--r);overflow:hidden;margin-top:16px;font-size:14px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--cream-2)}
+.need{columns:2;margin:14px 0 0 18px}
+.need li{margin-bottom:8px;break-inside:avoid}
+footer{padding:44px 0;color:var(--mute);font-size:13px}
+@media(max-width:860px){.designs,.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:30px}.need{columns:1}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="logo">Milan<small>Restaurant</small></div>
+  <h1>Website, table ordering and admin panel.</h1>
+  <p>A design of how it will work. Nothing here takes real orders or money. Anything Milan has not confirmed is marked as a placeholder.</p>
+</div></div>
+<div class="toran"></div>
+<main class="wrap">
+  <div class="designs">
+    <a href="website.html"><h2>Website</h2><p>Menu, sweets and gift boxes, outlets and party enquiries.</p><b>Open →</b></a>
+    <a href="app.html"><h2>Table app</h2><p>Click through it like the real thing, from the scan to the served plate.</p><b>Open →</b></a>
+    <a href="admin.html"><h2>Admin panel</h2><p>Live orders, table codes, menu and the owner's view.</p><b>Open →</b></a>
+  </div>
+
+  <h2 class="s">How an order reaches the right outlet</h2>
+  <p>The guest never picks an outlet. The code on the table decides it.</p>
+  <div class="flow">
+    <div class="node"><h3>Table sticker</h3>Every table at every outlet has its own code. No two are alike.<div class="stamp">…/t/S10-H8LM</div></div>
+    <div class="arrow">→</div>
+    <div class="node"><h3>Phone opens</h3>The system looks the code up and shows "Sector 10, Table 7" with that outlet's menu.</div>
+    <div class="arrow">→</div>
+    <div class="node"><h3>Order is stamped</h3>After payment, the server writes the outlet and table from the code, not from anything the phone sends.<div class="stamp">outlet: Sector 10<br>table: 7<br>token: S10-042</div></div>
+    <div class="arrow">→</div>
+    <div class="node"><h3>Kitchen screen</h3>Each screen is signed in to one outlet.<div class="lane on">Sector 10 · rings ✓</div><div class="lane">Outlet 2 · sees nothing</div><div class="lane">Outlet 3 · sees nothing</div></div>
+  </div>
+  <div class="rule">One code, one table, one outlet. A staff login can only ever read its own outlet's orders.</div>
+
+  <h2 class="s">When something goes wrong</h2>
+  <table>
+    <tr><th>Situation</th><th>What the system does</th></tr>
+    <tr><td>Guest photographs the code and orders from home</td><td>Ordering works only during opening hours, and the phone's location can be checked against the outlet. If location is refused, staff confirm the table before cooking.</td></tr>
+    <tr><td>A sticker is moved to another table or outlet</td><td>The first screen names the outlet and table, so the guest can stop. Staff replace the code, and the old one stops working.</td></tr>
+    <tr><td>Payment fails or is left halfway</td><td>Nothing reaches the kitchen. The order stays in the guest's cart.</td></tr>
+    <tr><td>Paid, but the phone closes or loses signal</td><td>The payment company confirms to the server directly, so the order still reaches the kitchen.</td></tr>
+    <tr><td>A dish runs out at one outlet</td><td>Staff switch it off there. Other outlets keep selling it.</td></tr>
+    <tr><td>Kitchen screen goes offline</td><td>Orders wait on the server and appear when it reconnects. The owner gets an alert.</td></tr>
+  </table>
+
+  <h2 class="s">Still needed from Milan</h2>
+  <ul class="need">
+    <li>Names and addresses of the other outlets</li><li>Menu with prices, and whether it differs by outlet</li><li>Logo, colours and food photos</li><li>Number of tables at each outlet</li>
+    <li>Phone numbers, timings, FSSAI and GST details</li><li>Whether guests may also pay at the counter</li><li>Whether food is served or collected by token</li><li>Whether the website sells sweets online</li>
+  </ul>
+</main>
+<footer class="wrap">Design concept by Kavimir. Photos are sample stock from Unsplash.</footer>
+</body>
+</html>

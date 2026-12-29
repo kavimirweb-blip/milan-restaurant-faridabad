@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Rozha+One&display=swap');
+:root{--maroon:#7a1426;--maroon-d:#560c1a;--gold:#f2a51f;--cream:#fdf5e6;--cream-2:#f8e9cc;--ink:#2b1a14;--mute:#7b675c;--leaf:#1f7a45;--line:#ead9bb;--white:#fffdf8;--r:14px;--shadow:0 10px 30px rgba(86,12,26,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Mulish,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5}
+h1,h2,h3,.disp{font-family:'Rozha One',serif;font-weight:400;line-height:1.1}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* placeholders */
+.ph{border-bottom:2px dashed var(--gold);cursor:help}
+.note{background:var(--ink);color:#fff;font-size:12px;padding:7px 14px;text-align:center}
+.note .ph{color:var(--gold)}
+.note a{text-decoration:underline;margin-left:10px}
+.shot{position:relative;overflow:hidden;background:var(--cream-2)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot::after{content:'Sample photo';position:absolute;right:6px;bottom:6px;font:700 9px Mulish;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;padding:2px 6px;border-radius:4px}
+.shot.quiet::after{content:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:800;font-size:14px;border:2px solid var(--maroon);background:var(--maroon);color:#fff;cursor:pointer}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.line{background:transparent;color:var(--maroon)}
+.veg{display:inline-block;width:13px;height:13px;border:1.6px solid var(--leaf);border-radius:3px;position:relative;flex:none}
+.veg::after{content:'';position:absolute;inset:2.4px;border-radius:50%;background:var(--leaf)}
+.logo{font-family:'Rozha One',serif;font-size:34px;color:var(--maroon);line-height:.9}
+.logo small{display:block;font:800 9px Mulish;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.toran{height:22px;background:radial-gradient(circle at 11px 0,var(--gold) 10px,transparent 11px) 0 0/22px 22px repeat-x,radial-gradient(circle at 11px 0,var(--maroon) 15px,transparent 16px) 11px 0/22px 22px repeat-x}
+
+.brandbar{flex:none;background:var(--white);border-bottom:3px solid var(--gold);display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px}
+.brandbar .m{width:30px;height:30px;border-radius:50%;background:var(--maroon);color:var(--gold);font:400 19px/30px 'Rozha One',serif;text-align:center}
+.brandbar b{font:400 19px 'Rozha One',serif;color:var(--maroon);line-height:1}
+.brandbar small{font:800 9px Mulish,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}

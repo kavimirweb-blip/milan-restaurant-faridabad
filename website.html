@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Milan · Website design</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.strip{background:var(--maroon);color:#ffe9bd;font-size:12.5px}
+.strip .wrap{display:flex;justify-content:space-between;gap:12px;padding:7px 0;flex-wrap:wrap}
+header{background:var(--white);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:22px;padding:14px 0}
+.search{flex:1;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:12px 20px;color:var(--mute);font-size:14px;min-width:0}
+.cart{font-weight:800;font-size:14px;white-space:nowrap}
+.cart b{background:var(--gold);border-radius:99px;padding:1px 8px;margin-left:4px}
+nav .wrap{display:flex;gap:30px;overflow-x:auto;padding:10px 0 12px;font-weight:700;font-size:14px;white-space:nowrap;scrollbar-width:none}
+.rounds{display:flex;justify-content:space-between;gap:18px;overflow-x:auto;padding:26px 0;text-align:center;font-weight:700;font-size:13px}
+.rounds a{flex:none;width:104px}
+.rounds .shot{width:92px;height:92px;border-radius:50%;margin:0 auto 10px;border:3px solid var(--white);box-shadow:0 0 0 2px var(--gold)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;background:var(--maroon-d);color:var(--cream);border-radius:26px;overflow:hidden;min-height:440px}
+.hero>div:first-child{padding:56px 52px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px}
+.hero h1{font-size:clamp(40px,5.4vw,68px)}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{max-width:40ch;color:#f3d9c8}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.line{color:var(--cream);border-color:var(--cream)}
+.hero .shot{border-radius:999px 0 0 0;margin:28px 0 0}
+section{padding:64px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+h2{font-size:clamp(30px,3.6vw,44px);color:var(--maroon)}
+.head a{font-weight:800;font-size:14px;color:var(--maroon);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .shot{aspect-ratio:4/3}
+.card div.t{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:19px;display:flex;gap:8px;align-items:center}
+.card p{font-size:12.5px;color:var(--mute);flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:center}
+.card .row b{font-size:16px}
+.add{border:1.5px solid var(--maroon);color:var(--maroon);background:#fff;border-radius:8px;padding:6px 20px;font:800 13px Mulish}
+.gift{background:var(--cream-2)}
+.gift .g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;min-height:330px;color:#fff}
+.tile .shot{position:absolute;inset:0}
+.tile .shot::after{bottom:auto;top:8px}
+.tile span{position:absolute;inset:auto 0 0;padding:60px 22px 20px;background:linear-gradient(transparent,rgba(40,6,12,.9))}
+.tile h3{font-size:26px}
+.scan{background:var(--maroon);color:var(--cream)}
+.scan h2{color:var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,230,190,.3)}
+.steps div{padding:24px 22px 0 0}
+.steps b{font:400 56px 'Rozha One';color:var(--gold);display:block;line-height:1}
+.steps p{font-size:14px;color:#f3d9c8}
+.outlets{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.outlet{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px}
+.outlet h3{font-size:24px;color:var(--maroon)}
+.outlet p{font-size:14px;color:var(--mute);min-height:66px}
+.party{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.party .shot{height:380px;border-radius:200px 200px var(--r) var(--r)}
+.party ul{list-style:none;margin:18px 0 24px}
+.party li{padding:11px 0;border-bottom:1px solid var(--line);font-weight:700}
+footer{background:var(--maroon-d);color:#f3d9c8;padding:44px 0 26px;font-size:13.5px}
+footer .f{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+footer .logo{color:var(--cream)}
+footer h4{color:var(--gold);margin-bottom:8px}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.hero,.party,.gift .g,.outlets{grid-template-columns:1fr}.hero .shot{height:280px;margin:0;border-radius:0}.steps,footer .f{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cards{grid-template-columns:1fr 1fr;gap:10px}.card div.t{padding:10px}.card p{display:none}.card h3{font-size:15px}.add{padding:5px 10px}.bar{flex-wrap:wrap;gap:12px}.bar .search{order:5;flex-basis:100%}.bar .cart{margin-left:auto}.bar .btn{display:none}.hero>div:first-child{padding:36px 24px}}
+</style>
+</head>
+<body>
+<div class="note">Design mockup. <span class="ph">Dashed lines</span> mark details Milan still has to give. <a href="index.html">All designs</a></div>
+<div class="strip"><div class="wrap"><span>Your outlet: <b>Sector 10, Faridabad ▾</b></span><span>Call <span class="ph">+91 XXXXX XXXXX</span> · Open <span class="ph">8 AM to 10:30 PM</span></span></div></div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">Milan<small>Restaurant</small></a>
+    <div class="search">Search dishes and sweets…</div>
+    <a class="btn" href="app.html">Order at your table</a>
+    <span class="cart">Bag<b>0</b></span>
+  </div>
+  <nav><div class="wrap"><a href="#menu">Full menu</a><a href="#menu">North Indian</a><a href="#menu">South Indian</a><a href="#menu">Chinese</a><a href="#menu">Snacks</a><a href="#sweets">Sweets</a><a href="#sweets">Gift boxes</a><a href="#party">Parties</a><a href="#outlets">Outlets</a></div></nav>
+</header>
+<div class="toran"></div>
+<main>
+<div class="wrap rounds" id="rounds"></div>
+<div class="wrap"><div class="hero">
+  <div>
+    <h1>Where Faridabad <em>meets</em> to eat.</h1>
+    <p>Chole bhature, dosa, paneer and fresh mithai. Sit down, scan the code on your table and order from your phone.</p>
+    <div class="acts"><a class="btn gold" href="#menu">See the menu</a><a class="btn line" href="#outlets">Find an outlet</a></div>
+  </div>
+  <div class="shot"><img id="heroImg" alt="Indian thali"></div>
+</div></div>
+
+<section id="menu"><div class="wrap">
+  <div class="head"><h2>Most ordered</h2><a href="#">Full menu →</a></div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="gift" id="sweets"><div class="wrap">
+  <div class="head"><h2>Mithai and gift boxes</h2><span class="ph">Online sweet orders: to confirm</span></div>
+  <div class="g" id="tiles"></div>
+</div></section>
+
+<section class="scan"><div class="wrap">
+  <div class="head"><h2>Scan. Order. Stay seated.</h2></div>
+  <div class="steps">
+    <div><b>1</b><h3>Sit</h3><p>Take any table. Each one has its own code.</p></div>
+    <div><b>2</b><h3>Scan</h3><p>Your phone opens the menu for that outlet and table.</p></div>
+    <div><b>3</b><h3>Pay</h3><p>Choose your dishes and pay online.</p></div>
+    <div><b>4</b><h3>Eat</h3><p>The kitchen gets it at once and a server brings it to you.</p></div>
+  </div>
+</div></section>
+
+<section id="outlets"><div class="wrap">
+  <div class="head"><h2>Our outlets</h2></div>
+  <div class="outlets">
+    <div class="outlet"><h3>Sector 10</h3><p>123, Sant Surdas Marg, Block J, Block F, Sector 10 HBC, Faridabad, Haryana 121006</p><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Milan+Restaurant+123+Sant+Surdas+Marg+Faridabad" target="_blank" rel="noopener">Directions</a></div>
+    <div class="outlet"><h3><span class="ph">Outlet 2</span></h3><p><span class="ph">Address, phone and timings to come</span></p><span class="btn line">Directions</span></div>
+    <div class="outlet"><h3><span class="ph">Outlet 3</span></h3><p><span class="ph">Address, phone and timings to come</span></p><span class="btn line">Directions</span></div>
+  </div>
+</div></section>
+
+<section id="party"><div class="wrap party">
+  <div class="shot"><img id="roomImg" alt="Dining room"></div>
+  <div>
+    <h2>Parties and bulk orders</h2>
+    <ul><li><span class="ph">Birthday and family functions</span></li><li><span class="ph">Office lunches and catering</span></li><li><span class="ph">Wedding and festival sweet boxes</span></li></ul>
+    <span class="btn">Send an enquiry</span>
+  </div>
+</div></section>
+</main>
+<div class="toran"></div>
+<footer><div class="wrap f">
+  <div><div class="logo">Milan<small>Restaurant</small></div><p style="margin-top:12px">Design concept by Kavimir. Not the official site yet.</p></div>
+  <div><h4>Eat</h4>Menu<br>Sweets<br>Gift boxes</div>
+  <div><h4>Visit</h4>Outlets<br>Parties<br>Order at table</div>
+  <div><h4>Contact</h4><span class="ph">Phone</span><br><span class="ph">Email</span><br><span class="ph">Instagram</span><br><span class="ph">FSSAI licence no.</span></div>
+</div></footer>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id), img=(k,w,a='')=>`<div class="shot ${a}"><img src="${U(PHOTO[k],w)}" alt="" loading="lazy"></div>`;
+$('rounds').innerHTML=[['thali','Thali'],['chole','North Indian'],['dosa','South Indian'],['noodles','Chinese'],['samosa','Snacks'],['jamun','Sweets'],['ladoo','Gift boxes'],['lassi','Drinks']].map(([k,n])=>`<a href="#menu">${img(k,200,'quiet')}${n}</a>`).join('');
+$('heroImg').src=U(PHOTO.thali,900); $('roomImg').src=U(PHOTO.room,900);
+$('cards').innerHTML=DISH.map(([k,n,d,p])=>`<article class="card">${img(k,500)}<div class="t"><h3><i class="veg"></i>${n}</h3><p>${d}</p><div class="row"><b class="ph">₹${p}</b><button class="add">Add</button></div></div></article>`).join('');
+$('tiles').innerHTML=[['counter','Sweets by the kilo','From our counter'],['ladoo','Festive boxes','Diwali, weddings, shagun'],['jalebi','Hot jalebi','Made through the day']].map(([k,t,s])=>`<div class="tile">${img(k,700)}<span><h3>${t}</h3><span class="ph">${s}</span></span></div>`).join('').replace(/<span><h3>(.*?)<\/h3><span class="ph">(.*?)<\/span><\/span>/g,'<span><h3>$1</h3>$2</span>');
+</script>
+</body>
+</html>
